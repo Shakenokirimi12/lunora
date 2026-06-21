@@ -1,0 +1,53 @@
+{
+    "name": "@lunora/cloud",
+    "version": "0.0.0",
+    "private": true,
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "type": "module",
+    "sideEffects": false,
+    "engines": {
+        "node": "^22.14.0 || >=24.10.0"
+    },
+    "scripts": {
+        "build": "vite build",
+        "codegen": "node node_modules/@lunora/cli/dist/bin.mjs codegen",
+        "deploy": "wrangler deploy",
+        "dev": "vite",
+        "lint:eslint": "eslint .",
+        "lint:eslint:fix": "eslint . --fix",
+        "lint:types": "node node_modules/@lunora/cli/dist/bin.mjs codegen && tsc --noEmit",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "@lunora/analytics": "workspace:*",
+        "@lunora/auth": "workspace:*",
+        "@lunora/client": "workspace:*",
+        "@lunora/d1": "workspace:*",
+        "@lunora/do": "workspace:*",
+        "@lunora/mail": "workspace:*",
+        "@lunora/payment": "workspace:*",
+        "@lunora/ratelimit": "workspace:*",
+        "@lunora/react": "workspace:*",
+        "@lunora/runtime": "workspace:*",
+        "@lunora/scheduler": "workspace:*",
+        "@lunora/server": "workspace:*",
+        "better-auth": "catalog:auth",
+        "react": "catalog:frontend",
+        "react-dom": "catalog:frontend",
+        "stripe": "^19.0.0"
+    },
+    "devDependencies": {
+        "@lunora/cli": "workspace:*",
+        "@lunora/codegen": "workspace:*",
+        "@lunora/config": "workspace:*",
+        "@lunora/vite": "workspace:*",
+        "@cloudflare/workers-types": "catalog:cloudflare",
+        "@types/node": "catalog:types",
+        "@types/react": "catalog:frontend",
+        "@types/react-dom": "catalog:frontend",
+        "typescript": "catalog:tsc",
+        "vite": "catalog:vite",
+        "vitest": "catalog:test",
+        "wrangler": "catalog:cloudflare"
+    }
+}
